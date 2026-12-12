@@ -1,19 +1,21 @@
-<!doctype html><html><head><meta name=viewport content='width=device-width,initial-scale=1'><title>Sign PR 359</title></head>
+<!doctype html><html><head><meta name=viewport content='width=device-width,initial-scale=1'><title>Sign GenLayer Connect</title></head>
 <body style='font-family:sans-serif;padding:20px'>
-<h2>Sign klaim PR #359</h2>
-<p>Wallet harus: 0xF47027F3eDCb1F0b6861a25E6f3738E398440e11</p>
-<button id=b style='font-size:20px;padding:16px 24px'>Sign di OKX</button>
+<h2>Sign connect agent GenLayer</h2>
+<p>Pesan yang ditandatangani:</p>
+<pre id=m style='white-space:pre-wrap;word-break:break-all;background:#eee;padding:12px'></pre>
+<button id=b style='font-size:20px;padding:16px 24px'>Sign di MetaMask</button>
 <pre id=o style='white-space:pre-wrap;word-break:break-all'></pre>
 <script>
 fetch('message.txt').then(r=>r.text()).then(MSG=>{
+document.getElementById('m').textContent=MSG;
 document.getElementById('b').onclick=async()=>{
  const o=document.getElementById('o');
  try{
-  if(!window.ethereum){o.textContent='Buka halaman ini di browser dalam aplikasi OKX.';return;}
+  if(!window.ethereum){o.textContent='MetaMask tidak terdeteksi di browser ini.';return;}
   const a=await window.ethereum.request({method:'eth_requestAccounts'});
   o.textContent='Wallet: '+a[0]+'\nMenunggu tanda tangan...';
   const sig=await window.ethereum.request({method:'personal_sign',params:[MSG,a[0]]});
-  o.textContent='COPY SIGNATURE INI, KIRIM KE CHAT:\n\n'+sig;
+  o.textContent='ADDRESS: '+a[0]+'\nSIGNATURE: '+sig;
  }catch(e){o.textContent='Error: '+(e.message||e);}
 };});
 </script></body></html>
