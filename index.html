@@ -6,7 +6,7 @@
 <button id=b style='font-size:20px;padding:16px 24px'>Sign di MetaMask</button>
 <pre id=o style='white-space:pre-wrap;word-break:break-all'></pre>
 <script>
-fetch('message.txt').then(r=>r.text()).then(MSG=>{
+fetch('message.txt?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(MSG=>{
 document.getElementById('m').textContent=MSG;
 document.getElementById('b').onclick=async()=>{
  const o=document.getElementById('o');
